@@ -1,36 +1,4 @@
 # RSNA Knee Abnormality Detection
-<img width="559" height="280" alt="header" src="https://github.com/user-attachments/assets/1d5f97a3-e23f-4966-9797-75a20c2ff4fa" />
-
-Detect 12 clinical findings in multiplanar knee MRI, training with a
-small subset of officially-labeled ("gold") studies plus the rest
-labeled only from free-text radiology reports. Metric: **macro
-ROC-AUC** (unweighted mean of the 12 per-finding AUCs).
-
-**Status: closed (competition ended 2026-10-22; last experiment 2026-09-01).**
-
-**Final result:** private 0.837 / public
-0.849, rank #4958 of 6,425. Retrospective — what worked, where we went
-wrong, what the winners did and lessons for next time:
-[alherma7.github.io/RSNA_Knee_Abnormality_Detection](https://alherma7.github.io/RSNA_Knee_Abnormality_Detection/)
-(source: `docs/index.html`).
-
-See `RESOURCES.md` for every technique's source. The sections below are
-the project's working log, kept as it stood at close.
-
-Working convention: code is validated in `notebooks/` before moving to
-`src/`. No `src/` function is considered done until it has: (a) a
-docstring citing its source, (b) validation against this project's
-metric, (c) a measured improvement over a baseline, and (d) a test in
-`tests/`.
-
-## Key fact that drives the design
-
-Of 4,407 training studies, only a small subset (58, confirmed exact)
-has official labels; the rest have only the report. Also, `train.csv`
-has a `Report` column but `test.csv` does not — text only exists at
-train time. Direct consequence: report text is a training-label source
-(weak supervision), never a model input at inference.
-# RSNA Knee Abnormality Detection
 
 <img width="559" height="280" alt="RSNA Knee Abnormality Detection" src="https://github.com/user-attachments/assets/1d5f97a3-e23f-4966-9797-75a20c2ff4fa" />
 
